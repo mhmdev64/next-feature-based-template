@@ -297,18 +297,18 @@ based on the operation type.
 ### Naming Patterns
 
 - `useGet<Domains>`: For fetching a list of domains.
-- `useGet<Domain>[Query]`: For fetching a single domain by ID.
+- `useGet<Domain>`: For fetching a single domain by ID.
 - `use<Action><Domain>Mutation`: For specific actions (e.g., `useActivateProductMutation`).
-- `use<Action>Mutation`: If the domain is obvious from context (e.g., `useCreateMutation` inside a product module).
 - `use<Domain>Form`: For managing form state and logic.
+- `use<Action><Domain>Form`: For managing form state and logic.
 
 ### Examples
 
 - `useGetProducts`
 - `useGetProduct`
-- `useCreateProductMutation`
 - `useUpdateProductMutation`
-- `useDeleteProductMutation`
+- `useProductForm`
+- `useEditProductForm`
 
 ### Query Keys
 
