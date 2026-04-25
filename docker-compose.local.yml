@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile.local
+    container_name: nextjs-admin
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+    networks:
+      - nextjs-network
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/admin:/app/apps/admin
+      - /app/apps/admin/.next
+      - /app/apps/admin/node_modules
+
+  storefront:
+    build:
+      context: .
+      dockerfile: apps/storefront/Dockerfile
+    container_name: nextjs-storefront
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+    networks:
+      - nextjs-network
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./apps/storefront:/app/apps/storefront
+      - /app/apps/storefront/.next
+      - /app/apps/storefront/node_modules
+
+networks:
+  nextjs-network:
+    driver: bridge

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "target": "es2018",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "lib": ["es2015", "dom"],
+    "strict": true,
+    "noUncheckedSideEffectImports": false,
+    "paths": {
+      "@workspace/ui/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "src",
+    "vite.config.ts",
+    ".storybook/**/*.ts",
+    ".storybook/**/*.tsx",
+    "stories/**/*"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

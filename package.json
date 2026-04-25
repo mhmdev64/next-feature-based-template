@@ -1,0 +1,58 @@
+{
+  "name": "next-feature-based-template",
+  "description": "A modern, scalable ecommerce monorepo template based on Next.js and Feature-Based Architecture.",
+  "keywords": [
+    "nextjs",
+    "react",
+    "ecommerce",
+    "monorepo",
+    "feature-based-architecture",
+    "turborepo",
+    "pnpm",
+    "typescript",
+    "template",
+    "admin-dashboard",
+    "storefront"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "build:ui": "turbo build --filter=ui",
+    "build:admin": "turbo build --filter=admin",
+    "build:storefront": "turbo build --filter=storefront",
+    "dev": "turbo dev",
+    "dev:ui": "turbo dev --filter=watch",
+    "dev:admin": "turbo dev --filter=admin",
+    "dev:storefront": "turbo dev --filter=storefront",
+    "start": "turbo start",
+    "start:admin": "turbo start --filter=admin",
+    "start:storefront": "turbo start --filter=storefront",
+    "lint": "turbo lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "format:ui": "prettier --write \"packages/ui/**/*.{ts,tsx,md}\"",
+    "format:admin": "prettier --write \"apps/admin/**/*.{ts,tsx,md}\"",
+    "format:storefront": "prettier --write \"apps/storefront/**/*.{ts,tsx,md}\"",
+    "typecheck": "turbo typecheck",
+    "typecheck:ui": "turbo typecheck --filter=ui",
+    "typecheck:admin": "turbo typecheck --filter=admin",
+    "typecheck:storefront": "turbo typecheck --filter=storefront",
+    "storybook": "pnpm --filter ui storybook",
+    "build:storybook": "pnpm --filter ui build:storybook",
+    "prepare": "husky"
+  },
+  "packageManager": "pnpm@10.4.1",
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "prettier": "^3.8.3",
+    "prettier-plugin-tailwindcss": "^0.7.3",
+    "turbo": "^2.9.6"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "^19.2.5",
+      "react-dom": "^19.2.5",
+      "@types/react": "^19.2.14",
+      "@types/react-dom": "^19.2.3",
+      "typescript": "^6.0.3"
+    }
+  }
+}

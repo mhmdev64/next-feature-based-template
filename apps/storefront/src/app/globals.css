@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "@workspace/ui/theme.css";
+
+@source "../../node_modules/@workspace/ui";
+
+@plugin "@tailwindcss/typography";

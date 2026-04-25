@@ -1,0 +1,48 @@
+# Use the official Node.js image with the desired version
+FROM node:22-alpine AS base
+
+# Set the working directory
+WORKDIR /app
+
+# Install pnpm globally
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+# Copy only package manager files first to leverage caching
+COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
+COPY apps/admin/package.json ./apps/admin/package.json
+COPY packages/ui/package.json ./packages/ui/package.json
+
+# Install dependencies in a separate layer for better caching
+RUN pnpm install --frozen-lockfile --prefer-offline
+
+# Copy the rest of the application files
+COPY . .
+
+# Build the Next.js application
+RUN pnpm --filter admin build
+
+# Use a smaller runtime image to reduce size
+FROM node:22-alpine AS runtime
+
+# Set the working directory
+WORKDIR /app
+
+# Install pnpm in the runtime stage
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+# Copy only necessary files from the build stage
+COPY --from=base /app/node_modules ./node_modules
+COPY --from=base /app/apps/admin/node_modules ./apps/admin/node_modules
+COPY --from=base /app/apps/admin/.next ./apps/admin/.next
+COPY --from=base /app/apps/admin/public ./apps/admin/public
+COPY --from=base /app/apps/admin/package.json ./apps/admin/package.json
+
+# Set environment variables
+ENV NODE_ENV=production
+
+# Expose the port Next.js will run on
+EXPOSE 3000
+
+# Start the Next.js application
+WORKDIR /app/apps/admin
+CMD ["pnpm", "start"]

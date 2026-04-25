@@ -1,0 +1,7 @@
+{
+  "*.{js,jsx,ts,tsx}": [
+    "eslint --fix --ignore-pattern 'public/star/**'",
+    "prettier --write"
+  ],
+  "*.{css,scss,md}": ["prettier --write"]
+}

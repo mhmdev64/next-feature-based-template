@@ -1,0 +1,32 @@
+# Ignore artifacts:
+**/build
+**/dist
+**/coverage
+**/.turbo
+**/.husky
+**/.next
+**/out
+
+# Ignore all HTML files:
+**/*.html
+
+# External libraries and assets
+**/public
+
+# Dependencies
+node_modules
+pnpm-lock.yaml
+
+# System files
+.DS_Store
+
+# Cache and temporary files
+.eslintcache
+*.log
+.pnpm-debug.log*
+
+# Environment files
+.env
+
+# But do not ignore .env.example
+!.env.example

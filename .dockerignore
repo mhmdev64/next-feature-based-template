@@ -1,0 +1,44 @@
+# Ignore dependencies in all directories
+**/node_modules
+**/.pnp
+**/.pnp.*
+**/.git
+**/*.md
+# Ignore package manager log and store files
+**/pnpm-debug.log*
+**/pnpm-store/
+
+# Ignore build and cache artifacts in all directories
+**/.next/
+**/out/
+**/dist/
+**/.turbo/
+
+# Ignore local environment files
+#.env*
+!.env.example
+
+# Ignore logs in all directories
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+
+# Ignore editor/IDE settings in all directories
+**/.DS_Store
+**/.idea/
+**/.vscode/
+**/*.swp
+**/*.swo
+
+# Yarn-specific files (Not needed if only using pnpm)
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Ignore test coverage and various cache/provider folders
+**/coverage/
+**/.cache/
+**/.vercel/
+**/.now/
